@@ -104,14 +104,13 @@ workload-v2/
 └─ .github/workflows/ci.yml
 ```
 
-## 6. 四人分工建议
+## 6. 三人分工建议
 
-| 成员 | 模块 | 分支 |
+| 成员 | 负责内容 | 分支 |
 |---|---|---|
-| A | 教师/课程基础数据 | `feature/catalog` |
-| B | 工作量录入与查询 | `feature/workloads` |
-| C | 审核流程与审核日志 | `feature/approval` |
-| D | 统计汇总、CSV、CI | `feature/stats-ci` |
+| 成员1 | 任务1～5、变更控制、最终集成 | `feature/change-control` |
+| 成员2 | 配置管理计划、配置项、文档 | `feature/config-docs` |
+| 成员3 | 配置审计、状态报告、发布、CI | `feature/release-audit` |
 
 分支模型：
 
@@ -126,11 +125,11 @@ feature/*   单人或单模块开发
 ```bash
 git switch develop
 git pull origin develop
-git switch -c feature/approval
-# 开发
+git switch -c feature/config-docs
+# 新增/修改文档
 git add .
-git commit -m "feat(approval): 增加审核日志"
-git push -u origin feature/approval
+git commit -m "docs(config): 添加配置管理计划"
+git push -u origin feature/config-docs
 # 在 GitHub 发起 PR，评审后合并到 develop
 ```
 
