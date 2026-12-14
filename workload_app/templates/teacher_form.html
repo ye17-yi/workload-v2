@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ '新增教师' if is_new else '编辑教师' }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ '新增教师' if is_new else '编辑教师' }}</h1><p>工号唯一</p></div></div>
+<div class="card form-card">
+<form method="post" class="form">
+  <label>工号 *<input name="code" value="{{ teacher.code|default('') }}" required></label>
+  <label>姓名 *<input name="name" value="{{ teacher.name|default('') }}" required></label>
+  <label>职称
+    <select name="title">
+      {% for t in ['教授','副教授','讲师','助教','其他'] %}
+      <option value="{{ t }}" {% if teacher.title == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>所属院系 *<input name="department" value="{{ teacher.department|default('') }}" required></label>
+  <div class="form-actions"><button class="btn primary">保存</button>
+    <a class="btn ghost" href="{{ url_for('catalog.teachers') }}">取消</a></div>
+</form>
+</div>
+{% endblock %}

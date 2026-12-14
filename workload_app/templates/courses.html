@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}课程信息 · 教学工作量管理系统 v2{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>课程信息</h1><p>维护课程代码、学分与计划学时</p></div>
+  <a class="btn primary" href="{{ url_for('catalog.course_new') }}">新增课程</a></div>
+<form class="toolbar" method="get">
+  <input name="q" value="{{ keyword }}" placeholder="按课程代码 / 名称搜索">
+  <button class="btn">搜索</button><a class="btn ghost" href="{{ url_for('catalog.courses') }}">重置</a>
+</form>
+<div class="card">
+{% if courses %}
+<table><thead><tr><th>课程代码</th><th>课程名称</th><th>学分</th><th>计划学时</th><th>记录数</th><th>操作</th></tr></thead>
+<tbody>{% for c in courses %}<tr>
+  <td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.credit }}</td><td>{{ c.hours }}</td>
+  <td><span class="badge">{{ c.record_count }}</span></td>
+  <td class="actions"><a class="btn sm" href="{{ url_for('catalog.course_edit', course_id=c.id) }}">编辑</a>
+    <form method="post" action="{{ url_for('catalog.course_delete', course_id=c.id) }}" onsubmit="return confirm('确认删除该课程？')">
+      <button class="btn sm danger">删除</button></form></td>
+</tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">没有匹配的课程</p>{% endif %}
+</div>
+{% endblock %}

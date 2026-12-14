@@ -1,0 +1,20 @@
+配置项编号,配置项名称,类型,负责人,存放位置,版本,基线,状态
+CI-01,应用入口,源码,A,app.py,v1.0,v1.0,已基线
+CI-02,全局配置,源码,A,config.py,v1.0,v1.0,已基线
+CI-03,应用工厂,源码,A,workload_app/__init__.py,v1.0,v1.0,已基线
+CI-04,数据库连接,源码,A,workload_app/db.py,v1.0,v1.0,已基线
+CI-05,数据访问层,源码,B,workload_app/repository.py,v1.0,v1.0,已基线
+CI-06,教师课程蓝本,源码,A,workload_app/blueprints/catalog.py,v1.0,v1.0,已基线
+CI-07,工作量蓝本,源码,B,workload_app/blueprints/workloads.py,v1.0,v1.0,已基线
+CI-08,审核蓝本,源码,C,workload_app/blueprints/approvals.py,v1.0,v1.0,已基线
+CI-09,统计蓝本,源码,D,workload_app/blueprints/stats.py,v1.0,v1.0,已基线
+CI-10,页面模板,源码,D,workload_app/templates/,v1.0,v1.0,已基线
+CI-11,样式表,源码,D,workload_app/static/style.css,v1.0,v1.0,已基线
+CI-12,建表脚本,数据库,A,workload_app/schema.sql,v1.0,v1.0,已基线
+CI-13,示例数据,数据库,A,workload_app/seed.sql,v1.0,v1.0,已基线
+CI-14,自动化测试,测试,B,tests/,v1.0,v1.0,已基线
+CI-15,依赖清单,构建,A,requirements.txt,v1.0,v1.0,已基线
+CI-16,CI 工作流,构建,D,.github/workflows/ci.yml,v1.0,v1.0,已基线
+CI-17,项目说明,文档,A,README.md,v1.0,v1.0,已基线
+CI-18,配置管理计划,文档,C,docs/配置管理计划.md,v1.0,v1.0,已基线
+CI-19,变更记录,文档,D,CHANGELOG.md,v1.0,v1.0,已基线

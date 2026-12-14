@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}首页 · 教学工作量管理系统 v2{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>数据概览</h1><p>教师、课程、工作量与审核状态</p></div>
+  <a class="btn primary" href="{{ url_for('workloads.workload_new') }}">录入工作量</a>
+</div>
+<div class="stats">
+  <div class="stat"><span>教师</span><strong>{{ summary.teacher_count }}</strong><small>人</small></div>
+  <div class="stat"><span>课程</span><strong>{{ summary.course_count }}</strong><small>门</small></div>
+  <div class="stat"><span>已通过记录</span><strong>{{ summary.record_count }}</strong><small>条</small></div>
+  <div class="stat"><span>待审核</span><strong>{{ summary.pending_count }}</strong><small>条</small></div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>按教师汇总</h2><a href="{{ url_for('stats.stats') }}">查看统计</a></div>
+  {% if stats.by_teacher %}
+  <table>
+    <thead><tr><th>教师</th><th>职称</th><th>院系</th><th>记录数</th><th>总学时</th><th>折算工作量</th></tr></thead>
+    <tbody>
+    {% for r in stats.by_teacher %}
+      <tr><td>{{ r.name }}</td><td>{{ r.title }}</td><td>{{ r.department }}</td>
+        <td>{{ r.record_count }}</td><td>{{ '%.2f'|format(r.hours) }}</td><td><b>{{ '%.2f'|format(r.workload) }}</b></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">暂无已通过的工作量数据</p>{% endif %}
+</div>
+{% endblock %}

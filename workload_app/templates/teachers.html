@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}教师信息 · 教学工作量管理系统 v2{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>教师信息</h1><p>维护教师档案</p></div>
+  <a class="btn primary" href="{{ url_for('catalog.teacher_new') }}">新增教师</a></div>
+<form class="toolbar" method="get">
+  <input name="q" value="{{ keyword }}" placeholder="按工号 / 姓名 / 院系搜索">
+  <button class="btn">搜索</button><a class="btn ghost" href="{{ url_for('catalog.teachers') }}">重置</a>
+</form>
+<div class="card">
+{% if teachers %}
+<table><thead><tr><th>工号</th><th>姓名</th><th>职称</th><th>院系</th><th>记录数</th><th>操作</th></tr></thead>
+<tbody>{% for t in teachers %}<tr>
+  <td>{{ t.code }}</td><td>{{ t.name }}</td><td>{{ t.title }}</td><td>{{ t.department }}</td>
+  <td><span class="badge">{{ t.record_count }}</span></td>
+  <td class="actions"><a class="btn sm" href="{{ url_for('catalog.teacher_edit', teacher_id=t.id) }}">编辑</a>
+    <form method="post" action="{{ url_for('catalog.teacher_delete', teacher_id=t.id) }}" onsubmit="return confirm('确认删除该教师？')">
+      <button class="btn sm danger">删除</button></form></td>
+</tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">没有匹配的教师</p>{% endif %}
+</div>
+{% endblock %}

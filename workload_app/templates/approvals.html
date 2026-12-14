@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}审核 · 教学工作量管理系统 v2{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>工作量审核</h1><p>待审核记录，可通过或退回</p></div></div>
+{% if pending %}
+  {% for w in pending %}
+  <div class="card">
+    <div class="card-head"><h2>{{ w.teacher_name }} · {{ w.course_name }}</h2><span class="status pending">待审核</span></div>
+    <p class="meta">{{ w.semester }} / {{ w.class_name }} / 授课学时 {{ w.teach_hours }} / 系数 {{ w.coefficient }} / 折算 {{ '%.2f'|format(w.workload) }}</p>
+    <form method="post" class="inline-form" action="{{ url_for('approvals.approve', workload_id=w.id) }}">
+      <input name="comment" placeholder="审核意见（可选）"><button class="btn primary">通过</button>
+    </form>
+    <form method="post" class="inline-form" action="{{ url_for('approvals.reject', workload_id=w.id) }}">
+      <input name="comment" placeholder="退回原因"><button class="btn danger">退回</button>
+    </form>
+    {% if logs[w.id] %}
+    <details><summary>审核记录</summary><ul class="log">
+      {% for log in logs[w.id] %}<li>{{ log.created_at }} · {{ log.action }} · {{ log.comment }}</li>{% endfor %}
+    </ul></details>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}<div class="card"><p class="empty">当前没有待审核记录</p></div>{% endif %}
+{% endblock %}

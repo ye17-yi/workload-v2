@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ '新增课程' if is_new else '编辑课程' }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ '新增课程' if is_new else '编辑课程' }}</h1><p>课程代码唯一</p></div></div>
+<div class="card form-card">
+<form method="post" class="form">
+  <label>课程代码 *<input name="code" value="{{ course.code|default('') }}" required></label>
+  <label>课程名称 *<input name="name" value="{{ course.name|default('') }}" required></label>
+  <label>学分<input name="credit" type="number" step="0.5" min="0" value="{{ course.credit|default('') }}"></label>
+  <label>计划学时<input name="hours" type="number" step="1" min="0" value="{{ course.hours|default('') }}"></label>
+  <div class="form-actions"><button class="btn primary">保存</button>
+    <a class="btn ghost" href="{{ url_for('catalog.courses') }}">取消</a></div>
+</form>
+</div>
+{% endblock %}

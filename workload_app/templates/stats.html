@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}统计汇总 · 教学工作量管理系统 v2{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>统计汇总</h1><p>仅统计已审核通过的工作量</p></div></div>
+<form class="toolbar" method="get">
+  <select name="semester"><option value="">全部学期</option>
+    {% for s in semesters %}<option value="{{ s }}" {% if semester == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn">统计</button>
+  <a class="btn ghost" href="{{ url_for('stats.stats') }}">重置</a>
+  <a class="btn" href="{{ url_for('stats.export_csv', semester=semester) }}">导出 CSV</a>
+</form>
+<div class="stats three">
+  <div class="stat"><span>记录数</span><strong>{{ summary.record_count }}</strong><small>条</small></div>
+  <div class="stat"><span>总授课学时</span><strong>{{ '%.2f'|format(summary.hours) }}</strong><small>学时</small></div>
+  <div class="stat"><span>折算总工作量</span><strong>{{ '%.2f'|format(summary.workload) }}</strong><small>学时</small></div>
+</div>
+<div class="card"><div class="card-head"><h2>按教师汇总</h2></div>
+{% if stats.by_teacher %}
+<table><thead><tr><th>教师</th><th>职称</th><th>院系</th><th>记录数</th><th>总学时</th><th>折算工作量</th></tr></thead>
+<tbody>{% for r in stats.by_teacher %}<tr><td>{{ r.name }}</td><td>{{ r.title }}</td><td>{{ r.department }}</td><td>{{ r.record_count }}</td><td>{{ '%.2f'|format(r.hours) }}</td><td><b>{{ '%.2f'|format(r.workload) }}</b></td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">暂无数据</p>{% endif %}</div>
+<div class="card"><div class="card-head"><h2>按学期汇总</h2></div>
+{% if stats.by_semester %}
+<table><thead><tr><th>学期</th><th>教师人数</th><th>记录数</th><th>总学时</th><th>折算工作量</th></tr></thead>
+<tbody>{% for r in stats.by_semester %}<tr><td>{{ r.semester }}</td><td>{{ r.teacher_count }}</td><td>{{ r.record_count }}</td><td>{{ '%.2f'|format(r.hours) }}</td><td>{{ '%.2f'|format(r.workload) }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">暂无数据</p>{% endif %}</div>
+<div class="card"><div class="card-head"><h2>按课程汇总</h2></div>
+{% if stats.by_course %}
+<table><thead><tr><th>课程代码</th><th>课程名称</th><th>学分</th><th>记录数</th><th>总学时</th><th>折算工作量</th></tr></thead>
+<tbody>{% for r in stats.by_course %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td>{{ r.credit }}</td><td>{{ r.record_count }}</td><td>{{ '%.2f'|format(r.hours) }}</td><td>{{ '%.2f'|format(r.workload) }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">暂无数据</p>{% endif %}</div>
+{% endblock %}
